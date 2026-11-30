@@ -567,6 +567,23 @@ h2{font-size:clamp(30px,4.4vw,48px);font-weight:700}
   font-family:var(--disp);font-weight:600;font-size:15px;color:var(--action);transition:opacity .4s var(--ease)}
 .story-on .replay.on{visibility:visible;opacity:1}
 .replay svg{width:17px;height:17px}
+
+/* make the playback visible: a "playing" pill above the phone and a stories-style progress bar */
+.phone-col{display:flex;flex-direction:column;align-items:center;gap:14px;justify-self:center;width:100%;max-width:400px}
+.live{display:none}
+.story-on .live{display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 16px;
+  font-family:var(--disp);font-weight:600;font-size:14.5px;color:var(--text);box-shadow:0 8px 18px -14px rgba(9,21,41,.5)}
+.live .ld{width:9px;height:9px;border-radius:50%;background:#9aa6b4}
+.story.playing .live .ld{background:#e5484d;box-shadow:0 0 0 0 rgba(229,72,77,.5);animation:live 1.4s infinite}
+.story.done .live .ld{background:var(--pulse)}
+@keyframes live{0%{box-shadow:0 0 0 0 rgba(229,72,77,.5)}70%{box-shadow:0 0 0 9px rgba(229,72,77,0)}100%{box-shadow:0 0 0 0 rgba(229,72,77,0)}}
+.ph-prog{display:none}
+.story-on .ph-prog{display:block;height:3px;background:#dfe5ee;position:relative;z-index:2}
+.ph-prog i{position:absolute;inset:0 0 0 auto;width:0;background:var(--action)}
+.story.playing .ph-prog i{width:100%;transition:width var(--dur,25s) linear}
+.story.done .ph-prog i{width:100%;background:var(--pulse)}
+.story-on .phone{max-width:400px}
+@media (max-width:860px){.phone-col{max-width:340px;gap:10px}.story-on .live{font-size:13.5px;padding:6px 14px}}
 </style>
 </head>
 <body>
@@ -630,8 +647,11 @@ h2{font-size:clamp(30px,4.4vw,48px);font-weight:700}
         <button type="button" class="replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 109-9 9.3 9.3 0 00-6.4 2.6L3 8"/><path d="M3 3v5h5"/></svg>לנגן שוב</button>
       </div>
 
+      <div class="phone-col">
+      <div class="live" aria-hidden="true"><span class="ld"></span><span class="lt">השיחה מתנגנת</span></div>
       <div class="phone">
         <div class="phone-scr">
+          <div class="ph-prog" aria-hidden="true"><i></i></div>
           <div class="ph-head">
             <img src="assets/yoav.jpg" alt="" width="40" height="40">
             <div><b>יואב</b><small class="ph-status">מחובר/ת</small></div>
@@ -663,6 +683,7 @@ h2{font-size:clamp(30px,4.4vw,48px);font-weight:700}
           </div>
           <div class="ph-input" aria-hidden="true"><span>הודעה</span><i></i></div>
         </div>
+      </div>
       </div>
     </div>
   </div>
@@ -898,29 +919,40 @@ document.getElementById('leadForm').addEventListener('submit',function(e){
     st.setAttribute('data-ch',ch);
   }
   function at(ms,fn){timers.push(setTimeout(fn,ms));}
+  var lt=st.querySelector('.live .lt'),done=false,started=false;
   function play(){
-    timers.forEach(clearTimeout);timers=[];
+    timers.forEach(clearTimeout);timers=[];done=false;started=true;
     msgs.forEach(function(m){m.classList.remove('shown');});
     replay.classList.remove('on');setCh(0);
-    var t=500;
-    msgs.forEach(function(m,i){
+    st.classList.remove('done','playing');
+    var t=500,steps=[];
+    msgs.forEach(function(m){
       var me=m.classList.contains('me'),words=(m.textContent||'').trim().split(/\s+/).length;
-      if(me){
-        at(t,function(){typing.classList.add('on');status.textContent='מקליד/ה...';});
-        t+=Math.min(1700,650+words*45);
-      }
-      at(t,function(){
-        typing.classList.remove('on');status.textContent='מחובר/ת';
-        m.classList.add('shown');setCh(+m.getAttribute('data-ch'));
-      });
-      /* time to read it before the next one */
+      if(me){steps.push([t,'type']);t+=Math.min(1700,650+words*45);}
+      steps.push([t,m]);
       t+=me?Math.min(2600,900+words*85):900;
     });
-    at(t,function(){replay.classList.add('on');if(window.clarity)clarity('event','story_done');});
+    st.style.setProperty('--dur',(t/1000)+'s');
+    void st.offsetWidth; /* restart the progress transition */
+    st.classList.add('playing');lt.textContent='השיחה מתנגנת';
+    steps.forEach(function(s){
+      at(s[0],function(){
+        if(s[1]==='type'){typing.classList.add('on');status.textContent='מקליד/ה...';return;}
+        typing.classList.remove('on');status.textContent='מחובר/ת';
+        s[1].classList.add('shown');setCh(+s[1].getAttribute('data-ch'));
+      });
+    });
+    at(t,function(){
+      done=true;st.classList.remove('playing');st.classList.add('done');lt.textContent='סוף השיחה';
+      replay.classList.add('on');if(window.clarity)clarity('event','story_done');
+    });
   }
   replay.addEventListener('click',function(){play();if(window.clarity)clarity('event','story_replay');});
+  /* start when the phone is on screen; if they scroll away before the end, start over next time they come back */
   var io=new IntersectionObserver(function(es){
-    if(es[0].isIntersecting){io.disconnect();play();if(window.clarity)clarity('event','story_start');}
+    var vis=es[0].isIntersecting;
+    if(vis&&!started){play();if(window.clarity)clarity('event','story_start');}
+    else if(!vis&&started&&!done){timers.forEach(clearTimeout);timers=[];started=false;typing.classList.remove('on');st.classList.remove('playing');lt.textContent='השיחה מתנגנת';}
   },{threshold:.45});
   io.observe(st.querySelector('.phone'));
 })();
