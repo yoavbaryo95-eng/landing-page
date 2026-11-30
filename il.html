@@ -63,7 +63,7 @@ if(msConsent.track)msLoadGTM();</script>
   --paper:#f5f8fc;--white:#fff;--tint-b:#e9f0ff;--tint-m:#e4f9f4;--line:#d9e3f1;
   --text:#0c1a35;--muted:#4f617d;--muted-d:#9db2d4;
   --disp:'Rubik','Space Grotesk',sans-serif;--body:'Heebo','Plus Jakarta Sans',system-ui,sans-serif;--mono:'Heebo','Plus Jakarta Sans',system-ui,sans-serif;
-  --sec:104px;--ease:cubic-bezier(.16,1,.3,1);
+  --sec:72px;--ease:cubic-bezier(.16,1,.3,1);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;scrollbar-color:#b9c8de var(--paper)}
@@ -105,7 +105,7 @@ h2{font-size:clamp(30px,4.4vw,48px);font-weight:700}
 .nav .btn{padding:9px 18px;min-height:42px;font-size:14.5px;border-radius:12px;white-space:nowrap}
 
 /* hero: type only, centered */
-.hero{padding:96px 0 var(--sec);text-align:center}
+.hero{padding:72px 0 var(--sec);text-align:center}
 .hero .wrap{max-width:900px}
 .hero h1{font-size:clamp(36px,7.4vw,74px);font-weight:700;letter-spacing:-.5px;line-height:1.08}
 .hero h1 em{font-style:normal;color:var(--signal);display:block}
@@ -116,6 +116,35 @@ h2{font-size:clamp(30px,4.4vw,48px);font-weight:700}
 .alt-contact{margin-top:16px;font-size:14px;color:var(--muted)}
 .alt-contact a,.talk a{color:var(--text);font-weight:600;text-decoration:underline;text-decoration-color:var(--pulse);text-decoration-thickness:2px;text-underline-offset:4px}
 .alt-contact a:hover,.talk a:hover{color:var(--action)}
+
+/* free check offer, right under the hero */
+.offer{margin:40px auto 0;max-width:720px;text-align:start;background:var(--white);border:1px solid var(--line);border-radius:24px;padding:28px 30px;box-shadow:0 18px 40px -30px rgba(9,21,41,.45);position:relative;overflow:hidden}
+.offer::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:5px;background:var(--pulse)}
+.offer .tag{display:inline-block;font-size:13px;font-weight:700;color:#0b7f69;background:var(--tint-m);border-radius:999px;padding:4px 12px}
+.offer h2{font-size:clamp(24px,3vw,32px);margin:12px 0 8px}
+.offer p{color:var(--muted);font-size:16.5px}
+.offer p.alt{font-size:15px;margin-top:8px}
+.offer p.alt b{color:var(--text)}
+.offer .btn{margin-top:20px}
+
+/* about: the person behind the campaigns */
+.about{padding:0 0 var(--sec)}
+.about .ab{display:grid;grid-template-columns:260px 1fr;gap:48px;align-items:center;max-width:900px;margin:0 auto}
+.about .ph{position:relative;width:100%;max-width:260px;aspect-ratio:1/1}
+.about .ph img{display:block;width:100%;height:100%;object-fit:cover;border-radius:24px;box-shadow:0 22px 44px -26px rgba(9,21,41,.5)}
+.about .ph::after{content:"";position:absolute;inset-inline-end:-12px;bottom:-12px;width:64px;height:4px;border-radius:2px;background:var(--pulse)}
+.about h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:14px}
+.about p{color:var(--muted);font-size:17px;margin-bottom:10px;max-width:34em}
+.about .facts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 18px;list-style:none}
+.about .facts li{font-size:14px;font-weight:600;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.about .lnk{font-family:var(--disp);font-weight:600;color:var(--action)}
+.about .lnk:hover{color:var(--action-d)}
+@media (max-width:860px){
+  .offer{padding:24px 22px 24px 20px}
+  .offer .btn{width:100%}
+  .about .ab{grid-template-columns:1fr;gap:28px}
+  .about .ph{max-width:210px}
+}
 
 /* what I do: four plain cards */
 .svc{padding:0 0 var(--sec)}
@@ -287,8 +316,8 @@ h2{font-size:clamp(30px,4.4vw,48px);font-weight:700}
 .anim .reveal.in{opacity:1;transform:none}
 
 @media (max-width:860px){
-  :root{--sec:72px}
-  .hero{padding-top:56px}
+  :root{--sec:56px}
+  .hero{padding-top:44px}
   .hero .cta{flex-direction:column;margin-top:28px}
   .hero .cta .btn{width:100%}
   /* the nav carries the logo only: the hero buttons sit right below it, and the sticky bar takes over once they scroll away */
@@ -341,20 +370,48 @@ h2{font-size:clamp(30px,4.4vw,48px);font-weight:700}
       <span class="disc"><img src="assets/logo-mark.png" alt="" width="120" height="80"></span>
       <span><span class="wm ltr">Marketing Scale</span><span class="tl">קמפיינים ועמודי נחיתה</span></span>
     </div>
-    <a href="#start" class="btn btn-primary">בואו נבדוק התאמה</a>
+    <a href="#start" class="btn btn-primary">קבעו בדיקה חינם</a>
   </div>
 </nav>
 
 <header class="hero">
   <div class="wrap">
-    <h1>מי שמריץ את הקמפיינים, <em>בונה גם את <span class="mark">עמוד הנחיתה.</span></em></h1>
-    <p class="lead">קמפיינים בגוגל ובמטא, עמוד נחיתה שבנוי להביא פניות, ומדידה של כל שיחה וטופס. הכל אצל אדם אחד.</p>
+    <h1>לקנות קליקים זה קל. <em>פניות טובות זה <span class="mark">סיפור אחר.</span></em></h1>
+    <p class="lead">אני מקים ומנהל קמפיינים בגוגל ובמטא, ואתם רואים בדיוק איזו מודעה הביאה כל שיחה. מולי ישירות, לא מול סוכנות.</p>
     <div class="cta">
-      <a href="#start" class="btn btn-primary">בואו נבדוק התאמה</a>
+      <a href="#start" class="btn btn-primary">קבעו בדיקה חינם</a>
       <a href="#" class="btn btn-line" data-wa data-contact="whatsapp_click"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.3A8.5 8.5 0 1112 20.5a8.4 8.4 0 01-4.2-1.1z"/><path d="M9 9.3c.2 1.9 1.9 4.1 4.6 5.1l1.1-1.2 2 .9c-.3 1.2-1.3 1.8-2.4 1.6C11.5 15 9 12.6 8.4 9.8c-.2-1 .4-2 1.5-2.3l.9 2z"/></svg>דברו איתי בוואטסאפ</a>
+    </div>
+    <div class="offer reveal">
+      <span class="tag">בלי התחייבות</span>
+      <h2>בדיקה והיכרות - בחינם</h2>
+      <p>15 דקות של שיחה. אני מסתכל על הקמפיין שלכם, ואתם יוצאים עם 3 דברים שהייתי משנה כבר מחר. אם נראה שמתאים לעבוד יחד, נמשיך. אם לא, ה-3 נשארים אצלכם.</p>
+      <p class="alt"><b>אין עדיין קמפיין?</b> נבדוק יחד מאיפה הכי נכון להתחיל.</p>
+      <a href="#start" class="btn btn-primary">קבעו בדיקה חינם</a>
     </div>
   </div>
 </header>
+
+<!-- ABOUT: the person behind the campaigns -->
+<section class="about">
+  <div class="wrap">
+    <div class="ab">
+      <div class="ph reveal">
+        <picture>
+          <source srcset="assets/yoav.webp" type="image/webp">
+          <img src="assets/yoav.jpg" alt="יואב, מנהל הקמפיינים מאחורי Marketing Scale" width="640" height="640" loading="lazy" decoding="async">
+        </picture>
+      </div>
+      <div class="reveal">
+        <h2>נעים להכיר, אני יואב.</h2>
+        <p>כבר חמש שנים אני מנהל תקציבי פרסום לעסקים בישראל ובארה&quot;ב, מעסקים מקומיים קטנים ועד קמפיינים גלובליים בהיקפים גדולים.</p>
+        <p>כשעובדים איתי, עובדים איתי. אני מקים את הקמפיינים, עוקב אחרי המספרים, ואני זה שעונה כשאתם שולחים הודעה.</p>
+        <ul class="facts"><li>גוגל ומטא</li><li>ישראל וארה&quot;ב</li><li>עברית ואנגלית</li></ul>
+        <a class="lnk" href="https://www.linkedin.com/in/yoav-bar-yosef" target="_blank" rel="noopener">לפרופיל שלי בלינקדאין &larr;</a>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- WHAT I DO: the service, spelled out -->
 <section class="svc">
@@ -428,7 +485,7 @@ h2{font-size:clamp(30px,4.4vw,48px);font-weight:700}
 <!-- THREE PROMISES -->
 <section class="sec promise">
   <div class="wrap">
-    <h2>לקנות קליקים זה קל. פניות טובות זה סיפור אחר.</h2>
+    <h2>למה לעבוד איתי.</h2>
     <p class="by">חמש שנים של ניהול תקציבי פרסום לעסקים בישראל ובארה&quot;ב לימדו אותי שאיכות הפנייה נקבעת גם במודעה וגם בעמוד שהיא שולחת אליו.</p>
     <div class="rows">
       <div class="rowp reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l3.5-4 3 2.5L20 7"/></svg></div><h3>בנוי בידי מי שמריץ קמפיינים.</h3><p>העמוד נבנה מראש סביב מה שהמודעה צריכה כדי להשתלם.</p></div>
@@ -459,8 +516,8 @@ h2{font-size:clamp(30px,4.4vw,48px);font-weight:700}
 <section class="sec book" id="start">
   <div class="wrap">
     <div class="intro">
-      <h2>ספרו לי על העסק.</h2>
-      <p class="sub">אחזור אליכם תוך יום עסקים כדי לקבוע שיחה קצרה של 15 דקות.</p>
+      <h2>קבעו בדיקה חינם.</h2>
+      <p class="sub">ספרו לי בקצרה על העסק. אחזור אליכם תוך יום עסקים לקבוע שיחה של 15 דקות, ותצאו ממנה עם 3 דברים שהייתי משנה.</p>
       <p class="talk" data-wa-wrap>מעדיפים לדבר עכשיו? <a href="#" data-wa data-contact="whatsapp_click">שלחו הודעה בוואטסאפ</a></p>
     </div>
     <div class="formcard">
@@ -483,7 +540,7 @@ h2{font-size:clamp(30px,4.4vw,48px);font-weight:700}
       <div class="fok" id="formOk">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
         <h3 id="okTitle">תודה!</h3>
-        <p>אחזור אליכם תוך יום עסקים כדי לקבוע שיחה קצרה של 15 דקות.<span data-wa-wrap> רוצים לדבר כבר עכשיו? <a href="#" data-wa data-contact="whatsapp_click">שלחו הודעה בוואטסאפ</a>.</span></p>
+        <p>אחזור אליכם תוך יום עסקים כדי לקבוע את שיחת הבדיקה.<span data-wa-wrap> רוצים לדבר כבר עכשיו? <a href="#" data-wa data-contact="whatsapp_click">שלחו הודעה בוואטסאפ</a>.</span></p>
       </div>
     </div>
   </div>
@@ -494,8 +551,9 @@ h2{font-size:clamp(30px,4.4vw,48px);font-weight:700}
   <div class="wrap">
     <h2>טוב לדעת</h2>
     <div class="faq">
+      <div class="qa"><button type="button">הבדיקה באמת בחינם?<span class="pm">+</span></button><div class="ans"><p>כן. 15 דקות, בלי התחייבות. אתם יוצאים עם 3 דברים שהייתי משנה, ומחליטים בעצמכם אם להמשיך.</p></div></div>
       <div class="qa"><button type="button">איך זה עובד?<span class="pm">+</span></button><div class="ans"><p>מתחילים בהקמה: קמפיינים, עמוד נחיתה ומדידה. כשהכל באוויר עוברים לניהול חודשי שוטף, ואת תדירות הדוחות קובעים יחד, לפי מה שנוח לכם.</p></div></div>
-      <div class="qa"><button type="button">כמה זה עולה?<span class="pm">+</span></button><div class="ans"><p>זה תלוי במה שהעסק צריך, ולכן אין מחיר אחד בעמוד. אחרי שיחת ההיכרות מקבלים הצעת מחיר ברורה להקמה ולניהול החודשי, לפני שמשהו מתחיל.</p></div></div>
+      <div class="qa"><button type="button">כמה זה עולה?<span class="pm">+</span></button><div class="ans"><p>זה תלוי במה שהעסק צריך, ולכן אין מחיר אחד בעמוד. אחרי שיחת הבדיקה מקבלים הצעת מחיר ברורה להקמה ולניהול החודשי, לפני שמשהו מתחיל.</p></div></div>
       <div class="qa"><button type="button">אני מוכר לארה&quot;ב. זה מתאים לי?<span class="pm">+</span></button><div class="ans"><p>כן. המודעות, העמוד והמדידה נבנים לקהל האמריקאי ובאנגלית, ואתם עובדים מול מישהו שמדבר איתכם בעברית.</p></div></div>
       <div class="qa"><button type="button">צריך אתר?<span class="pm">+</span></button><div class="ans"><p>לא בהכרח. אפשר לבנות עמוד נחיתה ייעודי לקמפיין. אם כבר יש לכם אתר, קודם בודקים אם הוא מוכן לפרסום.</p></div></div>
       <div class="qa"><button type="button">אני כבר מפרסם. זה עדיין רלוונטי?<span class="pm">+</span></button><div class="ans"><p>כן. מתחילים בבדיקה של חשבון המודעות ושל העמוד שהוא שולח אליו, ואני אומר לכם מה הייתי משנה קודם.</p></div></div>
@@ -512,7 +570,7 @@ h2{font-size:clamp(30px,4.4vw,48px);font-weight:700}
 </footer>
 
 <div class="mcta">
-  <a href="#start" class="btn btn-primary">בואו נבדוק התאמה</a>
+  <a href="#start" class="btn btn-primary">בדיקה חינם</a>
   <a href="#" class="btn btn-line" data-wa data-contact="whatsapp_click"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.3A8.5 8.5 0 1112 20.5a8.4 8.4 0 01-4.2-1.1z"/><path d="M9 9.3c.2 1.9 1.9 4.1 4.6 5.1l1.1-1.2 2 .9c-.3 1.2-1.3 1.8-2.4 1.6C11.5 15 9 12.6 8.4 9.8c-.2-1 .4-2 1.5-2.3l.9 2z"/></svg>וואטסאפ</a>
 </div>
 
