@@ -241,6 +241,9 @@ h2{font-size:clamp(30px,4.4vw,48px);font-weight:700}
 .book .talk{margin-top:26px;font-size:15.5px;color:var(--muted)}
 .formcard{background:#fff;border-radius:26px;padding:34px;box-shadow:0 34px 60px -40px rgba(9,21,41,.5),0 2px 6px -2px rgba(9,21,41,.08)}
 .field{margin-bottom:16px}
+.field .opt{font-weight:400;color:#6a7c97;font-size:13px}
+.fopt{font-size:14px;color:#6a7c97;margin:22px 0 12px;padding-top:18px;border-top:1px solid var(--line)}
+.field input[dir=ltr]{text-align:right}
 .field label{display:block;font-size:14px;font-weight:600;margin-bottom:7px}
 .field input,.field select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;font-family:var(--body);font-size:16px;color:var(--text);background-color:var(--paper);transition:border-color .2s,background-color .2s}
 .field input::placeholder{color:#6a7c97}
@@ -524,15 +527,17 @@ h2{font-size:clamp(30px,4.4vw,48px);font-weight:700}
       <form id="leadForm" novalidate>
         <div class="field"><label for="f-name">שם</label><input id="f-name" name="name" type="text" required autocomplete="name" placeholder="השם שלכם"></div>
         <div class="field"><label for="f-business">העסק ומה הוא עושה</label><input id="f-business" name="business" type="text" required autocomplete="organization" placeholder="למשל: שיפוצים, רמת גן"></div>
-        <div class="field"><label for="f-market">למי אתם מוכרים?</label>
-          <select id="f-market" name="market" required>
+        <div class="field"><label for="f-phone">טלפון / וואטסאפ</label><input id="f-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" dir="ltr" placeholder="050-0000000"></div>
+        <p class="fopt">לא חובה, אבל עוזר לי להתכונן לשיחה ולהכיר אתכם עוד קצת <bdi dir="ltr">:)</bdi></p>
+        <div class="field"><label for="f-email">אימייל <span class="opt">(לא חובה)</span></label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" dir="ltr" placeholder="name@example.com"></div>
+        <div class="field"><label for="f-market">למי אתם מוכרים? <span class="opt">(לא חובה)</span></label>
+          <select id="f-market" name="market">
             <option value="">בחרו</option><option>לקוחות בישראל</option><option>לקוחות בארה&quot;ב</option><option>גם וגם</option>
           </select></div>
-        <div class="field"><label for="f-platform">איפה אתם מפרסמים היום?</label>
-          <select id="f-platform" name="ad_platform" required>
+        <div class="field"><label for="f-platform">איפה אתם מפרסמים היום? <span class="opt">(לא חובה)</span></label>
+          <select id="f-platform" name="ad_platform">
             <option value="">בחרו</option><option>גוגל</option><option>מטא (פייסבוק / אינסטגרם)</option><option>גם וגם</option><option>עוד לא מפרסמים</option>
           </select></div>
-        <div class="field"><label for="f-contact">טלפון / וואטסאפ או מייל</label><input id="f-contact" name="contact" type="text" required placeholder="מספר טלפון או כתובת מייל"></div>
         <input type="hidden" name="source" value="yoav">
         <button type="submit" class="btn btn-primary">שליחת הפרטים</button>
         <p class="fnote">בלי ספאם. בשליחה אתם מאשרים שניצור איתכם קשר בטלפון, בוואטסאפ או במייל בנוגע לפנייה שלכם. ראו <a href="privacy.html">מדיניות פרטיות</a> (באנגלית).</p>
@@ -672,7 +677,7 @@ function fieldOk(el){
   var f=el.closest('.field'),s=f.querySelector('.ferr');
   f.classList.remove('bad');if(s)s.remove();el.removeAttribute('aria-invalid');
 }
-document.querySelectorAll('#leadForm [required]').forEach(function(el){
+document.querySelectorAll('#leadForm .field input, #leadForm .field select').forEach(function(el){
   el.addEventListener('input',function(){fieldOk(el);});
   el.addEventListener('change',function(){fieldOk(el);}); /* dropdowns */
 });
@@ -688,9 +693,12 @@ document.getElementById('leadForm').addEventListener('submit',function(e){
   form.querySelectorAll('[required]').forEach(function(el){
     var v=el.value.trim(),msg='';
     if(!v)msg=el.tagName==='SELECT'?'צריך לבחור אחת מהאפשרויות':'צריך למלא את השדה הזה';
-    else if(el.name==='contact'&&v.indexOf('@')<0&&v.replace(/\D/g,'').length<7)msg='כתבו מספר טלפון או כתובת מייל';
+    else if(el.name==='phone'&&v.replace(/\D/g,'').length<7)msg='כתבו מספר טלפון תקין';
     if(msg){fieldErr(el,msg);if(!first)first=el;}else fieldOk(el);
   });
+  /* email is optional, but if it's filled it should look like one */
+  var em=form.querySelector('#f-email'),ev=em.value.trim();
+  if(ev&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ev)){fieldErr(em,'כתובת המייל לא נראית תקינה');if(!first)first=em;}else fieldOk(em);
   if(first){
     if(window.clarity)clarity('event','form_invalid');
     first.scrollIntoView({block:'center'});first.focus();
@@ -701,11 +709,9 @@ document.getElementById('leadForm').addEventListener('submit',function(e){
   var btn=form.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='שולח…';
   /* plain loop rather than Object.fromEntries, which older in-app browsers don't have */
   var data={};new FormData(form).forEach(function(v,k){data[k]=v;});
-  /* one contact field on the page, but the Sheet still gets separate email / phone columns */
-  var ct=(data.contact||'').trim();delete data.contact;
-  if(ct.indexOf('@')>-1){data.email=ct;data.phone='';}else{data.email='';data.phone=ct;}
+  data.phone=(data.phone||'').trim();data.email=(data.email||'').trim();
   /* the homepage Sheet has a message column but none for the dropdowns: put them there so they aren't lost */
-  data.message='Hebrew page (/il). Sells to: '+(data.market||'-')+'. Advertises on: '+(data.ad_platform||'-')+'.';
+  data.message='Hebrew page (/yoav). Sells to: '+(data.market||'-')+'. Advertises on: '+(data.ad_platform||'-')+'.';
   /* which ad and keyword brought the lead (Sheet columns utm_content / utm_term) */
   data.utm_content=UTM.utm_content||'';data.utm_term=UTM.utm_term||'';
   /* lets GTM/Meta tell these leads apart from /leads, /websites, /ads and the main site */
