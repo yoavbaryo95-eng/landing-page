@@ -143,7 +143,11 @@ h2{font-size:clamp(30px,4.4vw,48px);font-weight:700}
   .offer{padding:24px 22px 24px 20px}
   .offer .btn{width:100%}
   .about .ab{grid-template-columns:1fr;gap:28px}
-  .about .ph{max-width:210px}
+  .about .ph{max-width:210px;margin-inline:auto}
+  .about .ph::after{inset-inline:0;margin-inline:auto}
+  .about .ab > div:last-child{text-align:center}
+  .about p{margin-inline:auto}
+  .about .facts{justify-content:center}
 }
 
 /* what I do: four plain cards */
